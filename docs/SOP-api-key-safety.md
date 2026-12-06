@@ -7,12 +7,12 @@ Last updated: Dec 6, 2026
 ## 1. Executive summary
 
 - **What happened:** On Dec 5–6, 2026, Resend emailed EJ that the API key named **"Perplexity"** (created May 30, 2026) "was found exposed" and had been revoked. The "location" link in that email pointed to Pipedream's public incident page, `https://status.pipedream.com/incidents/b0z0nrj3gdk9`.
-- **Cause:** a breach at Pipedream, a third-party integration company. Perplexity's connector page says some connectors are "available through Pipedream, Inc." and that "Pipedream will be a data sub-processor." The key had been pasted into a Perplexity connector, so a copy sat with Pipedream.
+- **Cause:** a breach at Pipedream, a third-party integration company (3,000+ prebuilt app connectors). Workday announced it was acquiring Pipedream on Nov 19, 2025. Perplexity's connector page says some connectors are "available through Pipedream, Inc." and that "Pipedream will be a data sub-processor." The key had been pasted into a Perplexity connector, so a copy sat with Pipedream.
 - **Effect found so far:** no sign of misuse. The Resend logs for the breach window show only sends and reads of sent mail. Every email went to EJ's own address with subjects from EJ's own automations.
 - **What was done the same day:**
   - EJ deleted every unused key.
   - The Questions page key was changed to **Sending access** only.
-  - Keys kept: Questions page, I2O Notifications, grant-agent, and "grant audit" (to confirm whether that's a separate key; it wasn't in the Dec 6 screenshot).
+  - Keys kept (Dec 6 screenshot): I2O-CLIENT-QUESTIONS, I2O Notifications and grant-agent. All three are **Sending access**.
 
 ## 2. Problem statement
 
@@ -111,7 +111,7 @@ Rules:
 
 | | Before (Dec 5) | After (Dec 6) |
 |---|---|---|
-| Resend keys | 8, including the revoked one | 3 or 4 (see section 1) |
-| Full-access keys | 5 | Questions page now Sending access. Remaining keys to be confirmed in the register |
+| Resend keys | 8, including the revoked one | 3 |
+| Full-access keys | 5 | 0 |
 | Keys with no use in 60+ days | 4 | 0 |
 | Written record of where each key lives | None | Template here, filled-in copy kept privately |
