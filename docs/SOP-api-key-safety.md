@@ -38,10 +38,11 @@ Last updated: Dec 6, 2026
 |---|---|
 | Sent emails, last 15 days | All to EJ's own address, all from EJ's automations (agendas, In-Call Scripts, Slack-down and watchdog alerts) |
 | API logs, last 7 days (44 calls) | All `200`. Only `POST /emails` and `GET /emails…`. No key, domain or webhook changes |
-| Still open | Which key or connection made two reads on Dec 4 (`/emails?limit=60&before=…` and one `/emails/{id}`). None of the remaining keys shows recent "Last used", so the daily emails came from the revoked key or from a sign-in (OAuth) connection |
+| Request sources, Nov 12 to Dec 5 (Phoenix time) | Every logged request came from user agent `resend-remote-mcp`, the Resend connector EJ's Claude scheduled tasks use. None from Pipedream, Perplexity or any other source. The Dec 4 reads were EJ's own Claude tasks. Read on Dec 6 by Claude through the Resend connector |
+| Still open | What the "Perplexity" key was connected to inside Perplexity. Perplexity could not tell EJ |
 | Questions page | Email is off (`/api/health` shows `"emailEnabled": false`). Not affected |
 
-**Test that closes the open item:** if the next morning agenda email arrives, the automations don't depend on the revoked key. If it doesn't, they did and need a new key.
+**Result:** the daily emails go through the Resend connector, not through API keys, so they don't depend on the revoked key.
 
 ## 5. Key register (template, fill it in privately)
 
@@ -95,8 +96,7 @@ Rules:
 ## 8. Next steps
 
 **Immediate**
-- [ ] Confirm the next morning agenda email arrives (closes the open item in section 4).
-- [ ] Click the two Dec 4 read calls in Resend → Logs and note which key or user agent made them.
+- [x] Find which source made the Dec 4 reads (done Dec 6: EJ's own Claude tasks, via the Resend connector).
 - [ ] Fill in the register privately for the remaining keys.
 
 **Short term**
