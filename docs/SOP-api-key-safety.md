@@ -113,5 +113,5 @@ Rules:
 |---|---|---|
 | Resend keys | 8, including the revoked one | 3 |
 | Full-access keys | 5 | 0 |
-| Keys with no use in 60+ days | 4 | 0 |
+| Keys with no use in 60+ days | 4 | 2 to 3: I2O Notifications and I2O-CLIENT-QUESTIONS show "No activity", grant-agent last used about 2 months ago. Each needs a reason in the register or deletion (SOP 6.2) |
 | Written record of where each key lives | None | Template here, filled-in copy kept privately |
