@@ -89,7 +89,7 @@ New or changed variables only apply after the next deployment. Merging to `main`
 | Email EJ when a new question arrives | Airtable form `pagBHzdTxhqAPg9iy` | **OFF** | Not needed: v2 also emails EJ for questions sent through the Airtable form. Turning it on would send two alerts for those |
 | Acknowledge the client's question | Airtable form `pagBHzdTxhqAPg9iy` | ON | Sends the client a receipt, Airtable form only |
 
-**Airtable rule to remember:** when an automation is ON, edits to it stay a draft until they are published in the Airtable editor. Airtable's help pages don't say exactly which button does this. To avoid it, add new behavior as a new automation and switch that one ON (the switch is in the editor's top bar, next to the word "Automations").
+**Airtable rule to remember:** when an automation is ON, edits to it stay a draft until published. To publish: switch it OFF and straight back ON (the switch is in the editor's top bar, next to the word "Automations"). Confirmed Dec 15, 2026 through the Airtable API. Any question sent in the seconds it is off is lost, so do it quickly.
 
 ## 4. Standard operating procedures
 
