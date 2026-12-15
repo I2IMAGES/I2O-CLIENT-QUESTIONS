@@ -23,3 +23,9 @@ The one status file for this project. Any Claude session working on the page, th
 **Test records:** delete any record whose name starts with "TEST" once its check is done. One left by EJ on Dec 15 ("TEST - EJ Steele"); EJ decides whether to delete it.
 
 **Where work happens:** this repo is the source of truth. Claude Code project "client-question-portal-project" was told about this file on Dec 15, 2026.
+
+**Other work in this repo (by other Claude sessions):**
+- PR i2images/i2o-client-questions#4 (open, docs only): API key safety SOP and the Dec 2026 Resend key incident record. It says the Questions page was not affected because email is off.
+- PR i2images/i2o-client-questions#5 (closed, not merged): connector audit draft.
+
+**Suggested, not done:** the page no longer needs `RESEND_API_KEY` in Cloudflare (no email goes out through Resend; alerts come from Airtable). Removing it means one less stored key. EJ's call.
