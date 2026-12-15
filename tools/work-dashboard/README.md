@@ -8,15 +8,15 @@ EJ's morning view of what needs him: https://claude.ai/artifact/3k3WA69sweTGAHyH
 - **Ready for your review**, **In progress**, **Finished this week**.
 
 ## How it stays current
-A scheduled task, "Work status dashboard: morning refresh" (`trig_01TcQ1HLmNJCk3r1Ffthci96`), runs every day at 5:03 AM Arizona time in a fresh Claude session:
+A scheduled task, "Work status dashboard: morning refresh" (`trig_014BwhmRzdmmQ6zxqVGFKJvr`), runs every day at 5:03 AM Arizona time inside the Claude Code session that built it (session_019YYfzyNqPwH4rpjLrjDQse, "Question submission testing"). That session has the tools the job needs; a fresh session does not (tested Dec 15: no session list, project lookup or calendar). Keep that session; archiving it stops the refresh.
 1. lists EJ's sessions, reads the calendar, and looks up each client's projects
-2. runs `build.py` (the same code is embedded in the task's prompt)
+2. runs `build.py` from this folder
 3. uploads `items.json` and `meetings.json` to the dashboard, points its two data sources at them, and deletes the previous day's files
 
 The data files are never committed here: this repo is public and they hold private work data.
 
 ## Known limits (Dec 15, 2026)
-- **Calendar needs a connector.** The task must have the Google Calendar connector added at https://claude.ai/code/routines/trig_01TcQ1HLmNJCk3r1Ffthci96, or the meetings list comes out empty.
+- **An older broken task exists.** `trig_01TcQ1HLmNJCk3r1Ffthci96` starts a fresh session that lacks the tools; it changes nothing but sends a phone notice. Delete it in claude.ai under Routines.
 - **Duet and Claude Project contents aren't readable.** The dashboard lists which projects go with a meeting, but not what's inside them. Each Duet project's own "Tasks" page was empty when checked.
 - **Cowork sessions may not appear.** The session list a scheduled task can read may leave them out.
 
