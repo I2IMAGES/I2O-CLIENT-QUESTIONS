@@ -20,7 +20,7 @@ The one status file for this project. Any Claude session working on the page, th
 - No automated email to clients, ever. EJ replies personally, and only to clients with OK to email ticked.
 - The consent box stays optional and unticked (see the SOP for why).
 
-**Test records:** delete any record whose name starts with "TEST" once its check is done. One left by EJ on Dec 15 ("TEST - EJ Steele"); EJ decides whether to delete it.
+**Test records:** delete any record whose name starts with "TEST" once its check is done. As of Dec 15, 2026 the Questions table is empty (all test records deleted).
 
 **Where work happens:** this repo is the source of truth. Claude Code project "client-question-portal-project" was told about this file on Dec 15, 2026.
 
