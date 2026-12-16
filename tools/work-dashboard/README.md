@@ -18,7 +18,7 @@ A scheduled task, "Work status dashboard: morning refresh" (`trig_014BwhmRzdmmQ6
 The data files are never committed here: this repo is public and they hold private work data.
 
 ## Known limits (Dec 15, 2026)
-- **An older broken task exists.** `trig_01TcQ1HLmNJCk3r1Ffthci96` starts a fresh session that lacks the tools; it changes nothing but sends a phone notice. Delete it in claude.ai under Routines.
+- **Only one refresh task should exist.** An older copy that started a fresh session (and lacked the tools) was deleted on Dec 16, 2026. If two "Work status dashboard: morning refresh" tasks ever show up, keep `trig_014BwhmRzdmmQ6zxqVGFKJvr`.
 - **Claude Project (ALL CAPS) contents aren't readable** from here; only their names are matched to meetings.
 - **Duet chats aren't read, only Tasks pages.** If a Duet project asks EJ something in chat without making a task, it won't appear in the Duet section (it may still appear under Waiting on you, from the session list). Reading the Tasks pages costs nothing per project; messaging each Duet project would wake it and cost money, so the refresh never does that.
 - **New Duet projects aren't picked up automatically.** Add the project's name and Tasks page address to `config/duet_task_urls` in the dashboard (45 projects as of Dec 16, 2026). "Encrypted disaster-recovery drive" can't be read from a cloud session and is left out.
