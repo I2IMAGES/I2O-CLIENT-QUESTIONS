@@ -22,6 +22,7 @@ The data files are never committed here: this repo is public and they hold priva
 - **Claude Project (ALL CAPS) contents aren't readable** from here; only their names are matched to meetings.
 - **Duet chats aren't read, only Tasks pages.** If a Duet project asks EJ something in chat without making a task, it won't appear in the Duet section (it may still appear under Waiting on you, from the session list). Reading the Tasks pages costs nothing per project; messaging each Duet project would wake it and cost money, so the refresh never does that.
 - **New Duet projects aren't picked up automatically.** Add the project's name and Tasks page address to `config/duet_task_urls` in the dashboard (45 projects as of Dec 16, 2026). "Encrypted disaster-recovery drive" can't be read from a cloud session and is left out.
+- **Only Google Calendar is read.** Some calls live on a different calendar on purpose, and the refresh can't reach it. A call missing from the Meetings table may be there; the client's Duet Tasks page often lists it.
 - **Cowork sessions may not appear.** The session list a scheduled task can read may leave them out.
 
 ## Troubleshooting
