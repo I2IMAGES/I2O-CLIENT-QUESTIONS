@@ -15,13 +15,29 @@ A scheduled task, "Work status dashboard: morning refresh" (`trig_014BwhmRzdmmQ6
 3. reads every Duet project's Tasks page (read-only) using the project-to-page list kept privately in the dashboard (`config/duet_task_urls`), then runs `build_duet.py`
 4. uploads `items.json`, `meetings.json` and `duet.json` to the dashboard, points its three data sources at them, and deletes the previous day's files
 
+### Tools each step uses (updated Dec 26, 2026)
+The artifact tools changed on Dec 22, 2026: the old `ArtifactData` / `Artifact` tools are gone and the `mcp__claude-artifacts__*` tools replace them. The dashboard's slug is `3k3WA69sweTGAHyHuegiSg`.
+
+| Step | Tool |
+|---|---|
+| Session list | `list_sessions` (mine, limit 100) |
+| Calendar | Google Calendar `list_events`, America/Phoenix, read twice plus a today-only read, merged by event id |
+| Calendly cross-check (report only) | Calendly `meetings-list_events` for the same window; any booking missing from Google is reported, not added |
+| Client projects | `resolve_project_session` with the client's last name |
+| Duet project list | `db_get` on the dashboard, path `config/duet_task_urls` (the map is under `urls`) |
+| Duet Tasks pages (read-only) | `db_list`, slug = the id at the end of the Tasks page address, collection `tasks`, `as_file`, limit 1000; then `split_tasks.py <saved file> <in>/duet/<project>/tasks` |
+| Upload a data file | `upload_asset`; it returns a `/_blob/<id>` address |
+| Point a data source at it | `db_write` op `update` on `datasets/items`, `datasets/meetings` or `datasets/duet`, with `ifVersion`, keeping the rest of `source` |
+| Remove yesterday's file | `delete_asset`, only after that data source's update succeeded |
+
 The data files are never committed here: this repo is public and they hold private work data.
 
 ## Known limits (Dec 15, 2026)
-- **An older broken task exists.** `trig_01TcQ1HLmNJCk3r1Ffthci96` starts a fresh session that lacks the tools; it changes nothing but sends a phone notice. Delete it in claude.ai under Routines.
+- **Only one refresh task should exist.** An older copy that started a fresh session (and lacked the tools) was deleted on Dec 16, 2026. If two "Work status dashboard: morning refresh" tasks ever show up, keep `trig_014BwhmRzdmmQ6zxqVGFKJvr`.
 - **Claude Project (ALL CAPS) contents aren't readable** from here; only their names are matched to meetings.
 - **Duet chats aren't read, only Tasks pages.** If a Duet project asks EJ something in chat without making a task, it won't appear in the Duet section (it may still appear under Waiting on you, from the session list). Reading the Tasks pages costs nothing per project; messaging each Duet project would wake it and cost money, so the refresh never does that.
 - **New Duet projects aren't picked up automatically.** Add the project's name and Tasks page address to `config/duet_task_urls` in the dashboard (45 projects as of Dec 16, 2026). "Encrypted disaster-recovery drive" can't be read from a cloud session and is left out.
+- **Only Google Calendar feeds the Meetings table.** Calendly is checked too, and a booking missing from Google is reported in the morning summary. Apple Calendar can't be read from a cloud session, so a call kept only there won't show; the client's Duet Tasks page often lists it.
 - **Cowork sessions may not appear.** The session list a scheduled task can read may leave them out.
 
 ## Troubleshooting
