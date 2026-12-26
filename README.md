@@ -21,3 +21,6 @@ Same page, styles and footer as the Vercel build in ../i2o-page. The Vercel func
 - Fix: if the token save fails, submit.js posts to the Airtable automation webhook (AIRTABLE_WEBHOOK_URL), which creates the record with Status New. /api/health now shows webhookUrlSet.
 - Checked with stubbed fetch: token fails then webhook works 200; token works with no webhook call 200; both fail 502; token fails with no webhook set 502; nothing set 503.
 - Last check before calling it done: one real submission on the live site, then confirm the record in Airtable.
+
+## Dec 6, 2026: API key safety
+- A Resend key stored through a Perplexity connector was exposed in a Pipedream breach and revoked. The Questions page wasn't affected (email is off). Record, SOP and a key-register template: docs/SOP-api-key-safety.md.
