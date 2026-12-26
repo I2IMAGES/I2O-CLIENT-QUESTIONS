@@ -9,7 +9,7 @@ Last updated: Nov 27, 2026
 **What exists now:**
 - A branded form at `https://i2o-client-questions.pages.dev` (Cloudflare Pages, built from the `main` branch of this repo).
 - Every question becomes a record in the Airtable base **Client Questions**, table **Questions**, with Status **New**.
-- Each question also triggers an email to EJ at `ai@inward2onward.com`. Reply-to is set to the client's address, so hitting Reply answers the client directly.
+- Each question also triggers an email to EJ's alert inbox (the address is set in the Airtable automation's **To** field). Reply-to is set to the client's address, so hitting Reply answers the client directly.
 
 **What changed on Nov 27, 2026:** the form had been failing since launch (around Nov 12). Every submission returned an error and nothing was saved. It now saves through an Airtable automation, sends the email alert, and was tested end to end in a real browser.
 
@@ -40,7 +40,7 @@ index.html  --POST /api/submit (JSON)-->  functions/api/submit.js  (Cloudflare P
                     Airtable automation "Email EJ when a website question arrives (v2)"
                          trigger: When a record is created in Questions
                          step:    If Background is blank, send the short email; otherwise the
-                                  email with Background. To ai@inward2onward.com, reply-to = client
+                                  email with Background. To EJ's alert inbox, reply-to = client
 ```
 
 Today step 2 (the token) always fails, so every question goes through the webhook. That's expected, not an error.
@@ -97,7 +97,7 @@ New or changed variables only apply after the next deployment. Merging to `main`
 1. Open `https://i2o-client-questions.pages.dev/api/health`. Expect `"webhookUrlSet": true`.
 2. Open the form, fill in name `TEST - your initials`, a real email you can read, any session date, and a question starting with `TEST`. Click **Send question**.
 3. Expect the green "Thank you. Your question came through." message.
-4. Within about a minute: the record appears in Airtable > Client Questions > Questions with Status New, and the alert email arrives at `ai@inward2onward.com`.
+4. Within about a minute: the record appears in Airtable > Client Questions > Questions with Status New, and the alert email arrives in EJ's alert inbox.
 5. Delete the test record.
 
 The change is done only when all of steps 3 and 4 pass.

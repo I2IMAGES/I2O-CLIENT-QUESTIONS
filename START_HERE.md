@@ -6,7 +6,7 @@ The one status file for this project. Any Claude session working on the page, th
 
 **Working and tested live (Nov 27):**
 - Form at https://i2o-client-questions.pages.dev saves every question to Airtable (Client Questions > Questions, Status New), through the automation "Save questions from the Questions for EJ page". The Airtable token is still refused (403); the webhook makes that harmless.
-- EJ gets one email per question at ai@inward2onward.com from "Email EJ when a website question arrives (v2)". EJ confirmed it arrives.
+- EJ gets one email per question in his alert inbox from "Email EJ when a website question arrives (v2)". EJ confirmed it arrives.
 - Clear form messages, no past dates, "Send another question".
 
 **Email permission: live and tested (Dec 15):**
