@@ -9,7 +9,7 @@ EJ's morning view of what needs him: https://claude.ai/artifact/3k3WA69sweTGAHyH
 - **Ready for your review**, **In progress**, **Finished this week**.
 
 ## How it stays current
-A scheduled task, "Work status dashboard: morning refresh" (`trig_014BwhmRzdmmQ6zxqVGFKJvr`), runs every day at 5:03 AM Arizona time inside the Claude Code session that built it (session_019YYfzyNqPwH4rpjLrjDQse, "Question submission testing"). That session has the tools the job needs; a fresh session does not (tested Dec 15: no session list, project lookup or calendar). Keep that session; archiving it stops the refresh.
+A scheduled task, "Work status dashboard: morning refresh" (`trig_014BwhmRzdmmQ6zxqVGFKJvr`), runs every day at 5:03 AM Arizona time inside the Claude Code session that built it (session_019YYfzyNqPwH4rpjLrjDQse, "Question submission testing"). That session has the tools the job needs; a fresh session does not (tested Dec 15: no session list, project lookup or calendar). Keep that session; archiving it stops the refresh. The session can be moved to a new cloud container (it was on Dec 27, 2026); that keeps the refresh working but wipes the scratchpad, so earlier runs' files are gone.
 1. lists EJ's sessions, reads the calendar, and looks up each client's projects
 2. runs `build.py` from this folder
 3. reads every Duet project's Tasks page (read-only) using the project-to-page list kept privately in the dashboard (`config/duet_task_urls`), then runs `build_duet.py`
@@ -20,11 +20,11 @@ The artifact tools changed on Dec 22, 2026: the old `ArtifactData` / `Artifact` 
 
 | Step | Tool |
 |---|---|
-| Session list | `list_sessions` (mine, limit 100) |
-| Calendar | Google Calendar `list_events`, America/Phoenix, read twice plus a today-only read, merged by event id |
+| Session list | `list_sessions` (mine, limit 100). Its result can't be saved straight to a file, so the run copies it into `sessions.json`; it then checks that the file has as many sessions as the result, with the same ids |
+| Calendar | Google Calendar `list_events`, America/Phoenix, read twice plus a today-only read, merged by event id. Copied into `events.json` the same way and checked against the event ids |
 | Calendly cross-check (report only) | Calendly `meetings-list_events` for the same window; any booking missing from Google is reported, not added |
-| Client projects | `resolve_project_session` with the client's last name |
-| Duet project list | `db_get` on the dashboard, path `config/duet_task_urls` (the map is under `urls`) |
+| Client projects | `resolve_project_session` with the client's last name. If it returns an error that still names the project, the name is used. Entries marked `chat` are Duet projects and are kept |
+| Duet project list | `db_get` on the dashboard, path `config/duet_task_urls`, without `as_file` (the map is under `data.urls`) |
 | Duet Tasks pages (read-only) | `db_list`, slug = the id at the end of the Tasks page address, collection `tasks`, `as_file`, limit 1000; then `split_tasks.py <saved file> <in>/duet/<project>/tasks` |
 | Upload a data file | `upload_asset`; it returns a `/_blob/<id>` address |
 | Point a data source at it | `db_write` op `update` on `datasets/items`, `datasets/meetings` or `datasets/duet`, with `ifVersion`, keeping the rest of `source` |
