@@ -2,7 +2,7 @@
 
 Inputs (written by the morning run, never committed: they hold private work data):
   <in_dir>/duet_task_urls.json   - {"<duet project name>": "<Tasks artifact url>", ...}
-  <in_dir>/duet/<project>/tasks/<task id>.json - each task row, as ArtifactData list with out_dir saves them
+  <in_dir>/duet/<project>/tasks/<task id>.json - each task row's data object, as split_tasks.py writes them from a db_list as_file output
 Output: <out_dir>/duet.json, {"rows": [...], "meta": [...]}.
 Usage: python3 build_duet.py <in_dir> <out_dir> <now_iso>
 

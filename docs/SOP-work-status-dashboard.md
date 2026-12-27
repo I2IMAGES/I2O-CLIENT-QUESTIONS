@@ -1,6 +1,6 @@
 # Work status dashboard: project record and SOP
 
-Last updated: Dec 26, 2026. Covers the work done Dec 15–26, 2026. The Questions for EJ page has its own record: [SOP-questions-page.md](SOP-questions-page.md).
+Last updated: Dec 27, 2026. Covers the work done Dec 15–26, 2026. The Questions for EJ page has its own record: [SOP-questions-page.md](SOP-questions-page.md).
 
 This repo is public. This file names no clients and holds no private work data, secrets or webhook addresses. Where a value is private, the file says where it is kept instead.
 
@@ -116,11 +116,11 @@ The working folder lives in the session's scratchpad. It is never committed.
 ### 3.5 Tools each step uses (from Dec 22, 2026)
 | Step | Tool |
 |---|---|
-| Session list | `list_sessions` (mine, limit 100) |
-| Calendar | Google Calendar `list_events`, America/Phoenix. Read twice for today and tomorrow (once sorted by start time, once unsorted), plus a today-only read. Merged by event id. |
+| Session list | `list_sessions` (mine, limit 100). The result is copied into `sessions.json` by hand, then checked: same number of sessions, same ids. |
+| Calendar | Google Calendar `list_events`, America/Phoenix. Read twice for today and tomorrow (once sorted by start time, once unsorted), plus a today-only read. Merged by event id, copied into `events.json`, and checked against the event ids. |
 | Calendly cross-check | Calendly `meetings-list_events` for the same window. Report only. |
 | Client projects | `resolve_project_session` with the client's last name |
-| Duet project list | `db_get`, path `config/duet_task_urls` |
+| Duet project list | `db_get`, path `config/duet_task_urls`, without `as_file`; the map is `data.urls` |
 | Duet Tasks pages | `db_list`, slug = the id at the end of the Tasks page address, collection `tasks`, `as_file`, limit 1000 |
 | Upload a data file | `upload_asset` |
 | Point a data source at it | `db_write` op `update`, with `ifVersion` |
